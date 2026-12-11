@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Website ôn tập trắc nghiệm Nhập môn An toàn và Bảo mật thông tin">
+  <title>ATBM Quiz — Ôn tập An toàn & Bảo mật thông tin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Trang chủ">
+        <span class="brand-mark">盾</span><span><b>ATBM</b><small>QUIZ / EPU</small></span>
+      </a>
+      <div class="top-meta"><span class="live-dot"></span> NGÂN HÀNG ÔN TẬP <b id="totalBadge">530 CÂU</b></div>
+    </header>
+
+    <main id="homeView">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">NHẬP MÔN AN TOÀN VÀ BẢO MẬT THÔNG TIN</div>
+          <h1>Luyện tập có hệ thống.<br><em>Hiểu sâu từng câu hỏi.</em></h1>
+          <p>Chọn bộ lý thuyết theo chủ đề hoặc luyện riêng các câu hỏi tính toán. Theo dõi tiến độ và xem lại đáp án sau mỗi lượt làm.</p>
+          <div class="hero-stats">
+            <div><strong id="statTotal">530</strong><span>Tổng câu hỏi</span></div>
+            <div><strong id="statTheory">—</strong><span>Lý thuyết</span></div>
+            <div><strong id="statCalc">—</strong><span>Tính toán</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="shield">✓</div><span class="art-tag tag-a">CIA TRIAD</span><span class="art-tag tag-b">CRYPTOGRAPHY</span><span class="art-tag tag-c">NETWORK</span></div>
+      </section>
+
+      <section class="section-heading"><div><span class="eyebrow">CHỌN HÌNH THỨC ÔN TẬP</span><h2>Bạn muốn luyện phần nào?</h2></div><span class="muted" id="progressLabel">Tiến độ được lưu trên thiết bị</span></section>
+      <section class="mode-grid">
+        <button class="mode-card theory-card" data-mode="theory">
+          <span class="mode-icon">▤</span><span class="mode-kicker">01 / THEORY</span><strong>Lý thuyết theo chương</strong><span class="mode-desc">Hệ thống câu hỏi theo nhóm kiến thức: tổng quan, quản trị, hệ điều hành, mạng, tấn công, mật mã...</span><span class="mode-foot"><b id="theoryCount">— câu</b><span>Chọn chương →</span></span>
+        </button>
+        <button class="mode-card calc-card" data-mode="calculation">
+          <span class="mode-icon">∑</span><span class="mode-kicker">02 / PRACTICE</span><strong>Bài tập tính toán</strong><span class="mode-desc">Tập trung vào mã hóa/giải mã, RSA, Vigenère, hệ mã dịch chuyển và các câu cần vận dụng phép tính.</span><span class="mode-foot"><b id="calcCount">— câu</b><span>Bắt đầu luyện →</span></span>
+        </button>
+      </section>
+
+      <section class="bottom-strip"><div><span class="strip-icon">◷</span><span><b>Luyện tập linh hoạt</b><small>Chọn số câu, trộn thứ tự và làm theo nhịp độ của bạn.</small></span></div><div><span class="strip-icon">✓</span><span><b>Chấm điểm tức thì</b><small>Xem câu đúng, câu sai và đáp án sau khi nộp bài.</small></span></div><div><span class="strip-icon">▣</span><span><b>Lưu tiến độ</b><small>Kết quả gần nhất được lưu trên trình duyệt.</small></span></div></section>
+    </main>
+
+    <main id="setupView" class="hidden">
+      <button class="back-link" id="backHome">← Trang chủ</button>
+      <section class="setup-header"><span class="eyebrow" id="setupEyebrow">01 / THEORY</span><h1 id="setupTitle">Lý thuyết theo chương</h1><p id="setupDescription">Chọn chủ đề muốn ôn tập.</p></section>
+      <section class="setup-panel">
+        <div class="field-group" id="chapterField"><label for="chapterSelect">CHỦ ĐỀ / CHƯƠNG</label><select id="chapterSelect"></select><small id="chapterCount"></small></div>
+        <div class="field-row"><div class="field-group"><label for="countSelect">SỐ CÂU HỎI</label><select id="countSelect"><option value="10">10 câu</option><option value="20" selected>20 câu</option><option value="30">30 câu</option><option value="50">50 câu</option><option value="all">Tất cả câu có sẵn</option></select></div><div class="field-group"><label for="orderSelect">THỨ TỰ</label><select id="orderSelect"><option value="shuffle" selected>Ngẫu nhiên</option><option value="source">Theo thứ tự tài liệu</option></select></div></div>
+        <div class="setup-summary"><span>NGÂN HÀNG ĐANG CHỌN</span><strong id="availableCount">— câu hỏi</strong></div>
+        <button class="primary-btn" id="startBtn">Bắt đầu làm bài <span>→</span></button>
+      </section>
+      <p class="setup-note">Lưu ý: đáp án chỉ hiển thị sau khi bạn nộp bài. Kết quả được lưu cục bộ trên trình duyệt hiện tại.</p>
+    </main>
+
+    <main id="quizView" class="hidden">
+      <div class="quiz-top"><button class="back-link" id="exitQuiz">← Thoát bài làm</button><span class="quiz-category" id="quizCategory"></span></div>
+      <div class="quiz-progress"><div class="progress-label"><span id="questionCounter">CÂU 1 / 20</span><span id="answeredCounter">0 ĐÃ TRẢ LỜI</span></div><div class="progress-track"><div id="progressBar"></div></div></div>
+      <section class="question-panel"><div class="question-meta"><span id="sourceQuestion">CÂU HỎI #1</span><span class="question-dot">●</span><span>CHỌN MỘT ĐÁP ÁN</span></div><h2 id="questionText">Đang tải câu hỏi...</h2><div id="optionsList" class="options-list"></div><div class="quiz-actions"><button class="secondary-btn" id="prevBtn">← Câu trước</button><div class="action-right"><button class="secondary-btn" id="nextBtn">Câu tiếp theo →</button><button class="primary-btn" id="submitBtn">Nộp bài <span>✓</span></button></div></div></section>
+    </main>
+
+    <main id="resultView" class="hidden">
+      <button class="back-link" id="resultHome">← Trang chủ</button>
+      <section class="result-hero"><span class="eyebrow">KẾT QUẢ LUYỆN TẬP</span><h1 id="resultTitle">Hoàn thành bài làm!</h1><div class="score-ring" id="scoreRing"><strong id="scorePercent">0%</strong><span>ĐIỂM SỐ</span></div><div class="result-stats"><div><strong id="correctCount">0</strong><span>Câu đúng</span></div><div><strong id="wrongCount">0</strong><span>Câu sai</span></div><div><strong id="skipCount">0</strong><span>Bỏ trống</span></div></div></section>
+      <section class="review-section"><div class="section-heading"><div><span class="eyebrow">ĐÁNH GIÁ CHI TIẾT</span><h2>Xem lại câu trả lời</h2></div><button class="secondary-btn" id="retryBtn">Làm lượt mới ↻</button></div><div id="reviewList" class="review-list"></div></section>
+    </main>
+
+    <footer><span>ATBM QUIZ · EPU</span><span>Ôn tập kiến thức an toàn thông tin</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
