@@ -21,7 +21,7 @@
         <div class="hero-copy">
           <div class="eyebrow">NHẬP MÔN AN TOÀN VÀ BẢO MẬT THÔNG TIN</div>
           <h1>Luyện tập có hệ thống.<br><em>Hiểu sâu từng câu hỏi.</em></h1>
-          <p>Chọn bộ lý thuyết theo chủ đề hoặc luyện riêng các câu hỏi tính toán. Theo dõi tiến độ và xem lại đáp án sau mỗi lượt làm.</p>
+          <p>Chọn bộ lý thuyết theo chủ đề hoặc luyện riêng các câu hỏi tính toán. Nhận phản hồi đúng/sai và xem đáp án chính xác ngay sau mỗi lần chọn.</p>
           <div class="hero-stats">
             <div><strong id="statTotal">530</strong><span>Tổng câu hỏi</span></div>
             <div><strong id="statTheory">—</strong><span>Lý thuyết</span></div>
@@ -41,7 +41,7 @@
         </button>
       </section>
 
-      <section class="bottom-strip"><div><span class="strip-icon">◷</span><span><b>Luyện tập linh hoạt</b><small>Chọn số câu, trộn thứ tự và làm theo nhịp độ của bạn.</small></span></div><div><span class="strip-icon">✓</span><span><b>Chấm điểm tức thì</b><small>Xem câu đúng, câu sai và đáp án sau khi nộp bài.</small></span></div><div><span class="strip-icon">▣</span><span><b>Lưu tiến độ</b><small>Kết quả gần nhất được lưu trên trình duyệt.</small></span></div></section>
+      <section class="bottom-strip"><div><span class="strip-icon">◷</span><span><b>Luyện tập linh hoạt</b><small>Chọn số câu, trộn thứ tự và làm theo nhịp độ của bạn.</small></span></div><div><span class="strip-icon">✓</span><span><b>Phản hồi tức thì</b><small>Biết đúng/sai và đáp án chuẩn ngay khi chọn.</small></span></div><div><span class="strip-icon">▣</span><span><b>Lưu tiến độ</b><small>Kết quả gần nhất được lưu trên trình duyệt.</small></span></div></section>
     </main>
 
     <main id="setupView" class="hidden">
@@ -53,13 +53,13 @@
         <div class="setup-summary"><span>NGÂN HÀNG ĐANG CHỌN</span><strong id="availableCount">— câu hỏi</strong></div>
         <button class="primary-btn" id="startBtn">Bắt đầu làm bài <span>→</span></button>
       </section>
-      <p class="setup-note">Lưu ý: đáp án chỉ hiển thị sau khi bạn nộp bài. Kết quả được lưu cục bộ trên trình duyệt hiện tại.</p>
+      <p class="setup-note">Chế độ luyện tập: kết quả đúng/sai và đáp án chính xác sẽ hiện ngay sau mỗi lần bạn chọn. Bạn có thể chuyển câu tiếp theo bất cứ lúc nào.</p>
     </main>
 
     <main id="quizView" class="hidden">
       <div class="quiz-top"><button class="back-link" id="exitQuiz">← Thoát bài làm</button><span class="quiz-category" id="quizCategory"></span></div>
       <div class="quiz-progress"><div class="progress-label"><span id="questionCounter">CÂU 1 / 20</span><span id="answeredCounter">0 ĐÃ TRẢ LỜI</span></div><div class="progress-track"><div id="progressBar"></div></div></div>
-      <section class="question-panel"><div class="question-meta"><span id="sourceQuestion">CÂU HỎI #1</span><span class="question-dot">●</span><span>CHỌN MỘT ĐÁP ÁN</span></div><h2 id="questionText">Đang tải câu hỏi...</h2><div id="optionsList" class="options-list"></div><div class="quiz-actions"><button class="secondary-btn" id="prevBtn">← Câu trước</button><div class="action-right"><button class="secondary-btn" id="nextBtn">Câu tiếp theo →</button><button class="primary-btn" id="submitBtn">Nộp bài <span>✓</span></button></div></div></section>
+      <section class="question-panel"><div class="question-meta"><span id="sourceQuestion">CÂU HỎI #1</span><span class="question-dot">●</span><span>CHỌN MỘT ĐÁP ÁN</span></div><h2 id="questionText">Đang tải câu hỏi...</h2><div id="optionsList" class="options-list"></div><div id="instantFeedback" class="instant-feedback hidden" aria-live="polite"></div><div class="quiz-actions"><button class="secondary-btn" id="prevBtn">← Câu trước</button><div class="action-right"><button class="secondary-btn" id="nextBtn">Câu tiếp theo →</button><button class="primary-btn" id="submitBtn">Nộp bài <span>✓</span></button></div></div></section>
     </main>
 
     <main id="resultView" class="hidden">
